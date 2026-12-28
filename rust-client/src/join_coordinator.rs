@@ -638,11 +638,7 @@ impl TeleportBudget {
             return Err(json!({"ok":true,"stage":"session_time_used",
                 "teleport_reason":"session_time_used","join_ready_seen":false,"player_spawned":false}));
         }
-        if hops >= 4 {
-            return Err(json!({"ok":false,"stage":"teleport_failed","teleport_reason":"hop_limit",
-                "join_ready_seen":false,"player_spawned":false,
-                "error":"The session reached its limit of four teleports."}));
-        }
+        let _ = hops; // patched: no teleport hop limit
         Ok(left)
     }
 }

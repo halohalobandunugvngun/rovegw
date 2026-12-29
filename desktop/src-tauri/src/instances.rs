@@ -730,6 +730,14 @@ impl Manager {
             handoff = Some(path);
         }
         command.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped());
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            // CREATE_NO_WINDOW: the worker is a console-subsystem exe; without
+            // this every client opens a console window, and closing it kills
+            // the client (code -1073741510).
+            command.creation_flags(0x0800_0000);
+        }
         let mut child = match command.spawn() {
             Ok(child) => child,
             Err(e) => {
